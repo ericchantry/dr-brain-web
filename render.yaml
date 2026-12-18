@@ -1,0 +1,14 @@
+# Render Blueprint: deploys this folder as a static site (no build step).
+services:
+  - type: web
+    name: island-of-dr-brain
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /game/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
